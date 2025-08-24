@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "shop.html", "use": "@vercel/static" },
+    { "src": "about.html", "use": "@vercel/static" },
+    { "src": "contact.html", "use": "@vercel/static" },
+    { "src": "faq.html", "use": "@vercel/static" },
+    { "src": "login.html", "use": "@vercel/static" },
+    { "src": "orders.html", "use": "@vercel/static" },
+    { "src": "cart.html", "use": "@vercel/static" },
+    { "src": "products/*.html", "use": "@vercel/static" },
+    { "src": "assets/*.js", "use": "@vercel/static" },
+    { "src": "api/**/*.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/$", "dest": "/index.html" },
+    { "src": "/shop/?$", "dest": "/shop.html" },
+    { "src": "/about/?$", "dest": "/about.html" },
+    { "src": "/contact/?$", "dest": "/contact.html" },
+    { "src": "/faq/?$", "dest": "/faq.html" },
+    { "src": "/login/?$", "dest": "/login.html" },
+    { "src": "/orders/?$", "dest": "/orders.html" },
+    { "src": "/cart/?$", "dest": "/cart.html" },
+    { "src": "/products/(.*)", "dest": "/products/$1" },
+    { "src": "/assets/(.*)", "dest": "/assets/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
